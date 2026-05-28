@@ -1,0 +1,236 @@
+using System;
+using System.Runtime.CompilerServices;
+using Il2CppInterop.Common.Attributes;
+using Il2CppInterop.Runtime;
+using Il2CppInterop.Runtime.InteropTypes;
+using Il2CppInterop.Runtime.Runtime;
+using Kernys.Bson;
+
+public class AlienPoisonPlantData : WorldItemBase
+{
+	private static readonly IntPtr NativeFieldInfoPtr_trapFrequencyTypeKey;
+
+	private static readonly IntPtr NativeFieldInfoPtr_activatedTicksKey;
+
+	private static readonly IntPtr NativeFieldInfoPtr_trapSyncIndexKey;
+
+	private static readonly IntPtr NativeFieldInfoPtr_trapFrequencyType;
+
+	private static readonly IntPtr NativeFieldInfoPtr_activatedTicks;
+
+	private static readonly IntPtr NativeFieldInfoPtr_trapSyncIndex;
+
+	private static readonly IntPtr NativeMethodInfoPtr__ctor_Public_Void_Int32_0;
+
+	private static readonly IntPtr NativeMethodInfoPtr_GetAsBSON_Public_Virtual_BSONObject_0;
+
+	private static readonly IntPtr NativeMethodInfoPtr_SetViaBSON_Public_Virtual_Void_BSONObject_0;
+
+	private static readonly IntPtr NativeMethodInfoPtr_SetTrapFrequencyType_Public_Virtual_Final_New_Void_Int32_0;
+
+	private static readonly IntPtr NativeMethodInfoPtr_GetTrapFrequencyType_Public_Virtual_Final_New_Int32_0;
+
+	private static readonly IntPtr NativeMethodInfoPtr_SetActivatedTicks_Public_Virtual_Final_New_Void_Int64_0;
+
+	private static readonly IntPtr NativeMethodInfoPtr_SetTrapSyncIndex_Public_Virtual_Final_New_Void_Int32_0;
+
+	private static readonly IntPtr NativeMethodInfoPtr_GetTrapSyncIndex_Public_Virtual_Final_New_Int32_0;
+
+	public unsafe static string trapFrequencyTypeKey
+	{
+		get
+		{
+			Unsafe.SkipInit(out IntPtr intPtr);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_trapFrequencyTypeKey, (void*)(&intPtr));
+			return IL2CPP.Il2CppStringToManaged(intPtr);
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_trapFrequencyTypeKey, (void*)IL2CPP.ManagedStringToIl2Cpp(text));
+		}
+	}
+
+	public unsafe static string activatedTicksKey
+	{
+		get
+		{
+			Unsafe.SkipInit(out IntPtr intPtr);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_activatedTicksKey, (void*)(&intPtr));
+			return IL2CPP.Il2CppStringToManaged(intPtr);
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_activatedTicksKey, (void*)IL2CPP.ManagedStringToIl2Cpp(text));
+		}
+	}
+
+	public unsafe static string trapSyncIndexKey
+	{
+		get
+		{
+			Unsafe.SkipInit(out IntPtr intPtr);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_trapSyncIndexKey, (void*)(&intPtr));
+			return IL2CPP.Il2CppStringToManaged(intPtr);
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_trapSyncIndexKey, (void*)IL2CPP.ManagedStringToIl2Cpp(text));
+		}
+	}
+
+	public unsafe int trapFrequencyType
+	{
+		get
+		{
+			nint num = (nint)IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this) + (int)IL2CPP.il2cpp_field_get_offset(NativeFieldInfoPtr_trapFrequencyType);
+			return *(int*)num;
+		}
+		set
+		{
+			*(int*)((nint)IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this) + (int)IL2CPP.il2cpp_field_get_offset(NativeFieldInfoPtr_trapFrequencyType)) = num;
+		}
+	}
+
+	public unsafe long activatedTicks
+	{
+		get
+		{
+			nint num = (nint)IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this) + (int)IL2CPP.il2cpp_field_get_offset(NativeFieldInfoPtr_activatedTicks);
+			return *(long*)num;
+		}
+		set
+		{
+			*(long*)((nint)IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this) + (int)IL2CPP.il2cpp_field_get_offset(NativeFieldInfoPtr_activatedTicks)) = num;
+		}
+	}
+
+	public unsafe int trapSyncIndex
+	{
+		get
+		{
+			nint num = (nint)IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this) + (int)IL2CPP.il2cpp_field_get_offset(NativeFieldInfoPtr_trapSyncIndex);
+			return *(int*)num;
+		}
+		set
+		{
+			*(int*)((nint)IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this) + (int)IL2CPP.il2cpp_field_get_offset(NativeFieldInfoPtr_trapSyncIndex)) = num;
+		}
+	}
+
+	static AlienPoisonPlantData()
+	{
+		Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr = IL2CPP.GetIl2CppClass("Assembly-CSharp.dll", "", "AlienPoisonPlantData");
+		IL2CPP.il2cpp_runtime_class_init(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr);
+		NativeFieldInfoPtr_trapFrequencyTypeKey = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, "trapFrequencyTypeKey");
+		NativeFieldInfoPtr_activatedTicksKey = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, "activatedTicksKey");
+		NativeFieldInfoPtr_trapSyncIndexKey = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, "trapSyncIndexKey");
+		NativeFieldInfoPtr_trapFrequencyType = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, "trapFrequencyType");
+		NativeFieldInfoPtr_activatedTicks = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, "activatedTicks");
+		NativeFieldInfoPtr_trapSyncIndex = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, "trapSyncIndex");
+		NativeMethodInfoPtr__ctor_Public_Void_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, 100667281);
+		NativeMethodInfoPtr_GetAsBSON_Public_Virtual_BSONObject_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, 100667282);
+		NativeMethodInfoPtr_SetViaBSON_Public_Virtual_Void_BSONObject_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, 100667283);
+		NativeMethodInfoPtr_SetTrapFrequencyType_Public_Virtual_Final_New_Void_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, 100667284);
+		NativeMethodInfoPtr_GetTrapFrequencyType_Public_Virtual_Final_New_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, 100667285);
+		NativeMethodInfoPtr_SetActivatedTicks_Public_Virtual_Final_New_Void_Int64_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, 100667286);
+		NativeMethodInfoPtr_SetTrapSyncIndex_Public_Virtual_Final_New_Void_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, 100667287);
+		NativeMethodInfoPtr_GetTrapSyncIndex_Public_Virtual_Final_New_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr, 100667288);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 68839, XrefRangeEnd = 68843, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe AlienPoisonPlantData(int itemId)
+		: this(IL2CPP.il2cpp_object_new(Il2CppClassPointerStore<AlienPoisonPlantData>.NativeClassPtr))
+	{
+		IntPtr* ptr = stackalloc IntPtr[1];
+		*ptr = (nint)(&itemId);
+		Unsafe.SkipInit(out IntPtr intPtr2);
+		IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr__ctor_Public_Void_Int32_0, IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this), (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 68843, XrefRangeEnd = 68864, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe override BSONObject GetAsBSON()
+	{
+		IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this);
+		IntPtr* ptr = null;
+		Unsafe.SkipInit(out IntPtr intPtr2);
+		IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(IL2CPP.il2cpp_object_get_virtual_method(IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)this), NativeMethodInfoPtr_GetAsBSON_Public_Virtual_BSONObject_0), IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this), (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return (intPtr != (IntPtr)0) ? Il2CppObjectPool.Get<BSONObject>(intPtr) : null;
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 68864, XrefRangeEnd = 68887, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe override void SetViaBSON(BSONObject bson)
+	{
+		IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this);
+		IntPtr* ptr = stackalloc IntPtr[1];
+		*ptr = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)bson);
+		Unsafe.SkipInit(out IntPtr intPtr2);
+		IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(IL2CPP.il2cpp_object_get_virtual_method(IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)this), NativeMethodInfoPtr_SetViaBSON_Public_Virtual_Void_BSONObject_0), IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this), (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	public unsafe virtual void SetTrapFrequencyType(int newValue)
+	{
+		IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this);
+		IntPtr* ptr = stackalloc IntPtr[1];
+		*ptr = (nint)(&newValue);
+		Unsafe.SkipInit(out IntPtr intPtr2);
+		IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_SetTrapFrequencyType_Public_Virtual_Final_New_Void_Int32_0, IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this), (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	public unsafe virtual int GetTrapFrequencyType()
+	{
+		IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this);
+		IntPtr* ptr = null;
+		Unsafe.SkipInit(out IntPtr intPtr2);
+		IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetTrapFrequencyType_Public_Virtual_Final_New_Int32_0, IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this), (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(int*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(0)]
+	public unsafe virtual void SetActivatedTicks(long newValue)
+	{
+		IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this);
+		IntPtr* ptr = stackalloc IntPtr[1];
+		*ptr = (nint)(&newValue);
+		Unsafe.SkipInit(out IntPtr intPtr2);
+		IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_SetActivatedTicks_Public_Virtual_Final_New_Void_Int64_0, IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this), (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	public unsafe virtual void SetTrapSyncIndex(int newValue)
+	{
+		IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this);
+		IntPtr* ptr = stackalloc IntPtr[1];
+		*ptr = (nint)(&newValue);
+		Unsafe.SkipInit(out IntPtr intPtr2);
+		IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_SetTrapSyncIndex_Public_Virtual_Final_New_Void_Int32_0, IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this), (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 13, RefRangeEnd = 14, XrefRangeStart = 13, XrefRangeEnd = 14, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe virtual int GetTrapSyncIndex()
+	{
+		IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this);
+		IntPtr* ptr = null;
+		Unsafe.SkipInit(out IntPtr intPtr2);
+		IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetTrapSyncIndex_Public_Virtual_Final_New_Int32_0, IL2CPP.Il2CppObjectBaseToPtrNotNull((Il2CppObjectBase)(object)this), (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(int*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	public AlienPoisonPlantData(IntPtr pointer)
+		: base(pointer)
+	{
+	}
+}

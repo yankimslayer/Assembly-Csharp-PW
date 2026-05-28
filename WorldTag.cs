@@ -1,0 +1,19 @@
+public enum WorldTag
+{
+	None,
+	Trading,
+	Platformer,
+	Farming,
+	Hangout,
+	Informative,
+	Story,
+	PixelArt,
+	Breaking,
+	UnderConstruction,
+	PvP,
+	Storage,
+	Collection,
+	Fishing,
+	Clan,
+	DynamicWorld
+}

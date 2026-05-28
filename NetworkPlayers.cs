@@ -1,0 +1,1780 @@
+using System;
+using System.Runtime.CompilerServices;
+using BasicTypes;
+using Il2CppInterop.Common.Attributes;
+using Il2CppInterop.Runtime;
+using Il2CppInterop.Runtime.InteropTypes;
+using Il2CppInterop.Runtime.Runtime;
+using Il2CppSystem;
+using Il2CppSystem.Collections.Generic;
+using Kernys.Bson;
+using UnityEngine;
+
+public static class NetworkPlayers : Il2CppSystem.Object
+{
+	private static readonly System.IntPtr NativeFieldInfoPtr_otherPlayers;
+
+	private static readonly System.IntPtr NativeFieldInfoPtr_hitOtherPlayerByButtonOtherPlayerIndex;
+
+	private static readonly System.IntPtr NativeFieldInfoPtr_hitOtherPlayerByButtonOtherPlayerPositionX;
+
+	private static readonly System.IntPtr NativeFieldInfoPtr_tempHitOtherPlayerByButtonOtherPlayerPositionX;
+
+	private static readonly System.IntPtr NativeFieldInfoPtr_nearEnoughtOtherPlayerIndex;
+
+	private static readonly System.IntPtr NativeFieldInfoPtr_nearEnoughtOtherPlayerDistance;
+
+	private static readonly System.IntPtr NativeFieldInfoPtr_tempNearEnoughtOtherPlayerDistance;
+
+	private static readonly System.IntPtr NativeFieldInfoPtr_tempNearEnoughtOtherPlayerCenterPoint;
+
+	private static readonly System.IntPtr NativeFieldInfoPtr_tempHitSpiritByButtonSpiritPositionX;
+
+	private static readonly System.IntPtr NativeFieldInfoPtr_hitSpiritBooleanFlag;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ResetOtherPlayers_Public_Static_Void_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetNetworkPlayersCount_Public_Static_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_IsPlayerInWorld_Public_Static_Boolean_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_IfAnyPlayerIsInMapPointCanBlockBeThere_Public_Static_Boolean_Vector2i_BlockType_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetOtherPlayerHotSpot_Public_Static_BlockType_String_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetOtherPlayerMapPoint_Public_Static_Vector2i_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_IsOtherPlayerActive_Public_Static_Boolean_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_IsOtherPlayerPortalAnimationActive_Public_Static_Boolean_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetOtherPlayerAnimation_Public_Static_AnimationNames_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoHitAnimation_Public_Static_PlayerData_String_Vector2i_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoTakeHitFromOtherPlayer_Public_Static_Void_String_String_Boolean_BlockType_Int32_Single_Boolean_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_UsePotionOnRemotePlayer_Public_Static_Void_String_World_PotionData_Int64_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ResetPotionEffectOnRemotePlayer_Public_Static_Void_String_PotionData_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ShowHealthBar_Public_Static_Void_String_Single_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_AddNewNetworkPlayer_Public_Static_Void_BSONObject_GameObject_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_AddNewNetworkPlayer_Private_Static_Void_String_ClanMemberRank_ClanFaction_String_String_Int32_Vector3_AnimationNames_Direction_GameObject_List_1_Int32_Int32_Gender_Int32_Int32_Int16_Boolean_String_Boolean_Int32_AdminStatus_Boolean_Int32_Int32_BlockType_String_Boolean_PlayerCostumeType_Int64_Int32_Int64_FishingState_List_1_Int32_List_1_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_HandlePositionMessage_Public_Static_Void_String_Vector3_AnimationNames_Direction_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_HandlePositions_Public_Static_Void_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_HandleActivateBackParticleSystemMessage_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_HandleAudioMessage_Public_Static_Void_String_Int32_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ResurrectPlayer_Public_Static_Void_String_Vector2i_Single_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ActivateOutPortal_Public_Static_Void_String_Vector2i_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ActivateInPortal_Public_Static_Void_String_Vector2i_Single_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ShowWrenches_Public_Static_Void_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_HideWrenches_Public_Static_Void_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerLeft_Public_Static_Void_String_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_IsAnyOtherPlayerInDoorPoint_Public_Static_Boolean_Vector2i_PlayerData_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_IsAnyOtherPlayerWithRightsInDoorPoint_Public_Static_Boolean_Vector2i_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_IsAnyOtherPlayerInMapPoint_Public_Static_Boolean_Vector2i_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerDied_Public_Static_Void_String_BlockType_Vector2i_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_AdminEditModeChanged_Public_Static_Void_String_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_AdminGoThroughDoorsModeChanged_Public_Static_Void_String_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ModGoThroughDoorsModeChanged_Public_Static_Void_String_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_AdminUnderCoverModeChanged_Public_Static_Void_String_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerNameChanged_Public_Static_Void_String_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoUseScrollEffect_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoChangeBackgroundAnimation_Public_Static_Void_String_LayerBackgroundType_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoChangeWeatherAnimation_Public_Static_Void_String_WeatherType_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoChangeLightingAnimation_Public_Static_Void_String_LightingType_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoChangePlayerCostumeAnimation_Public_Static_Void_String_BlockType_DateTime_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoResetPlayerCostumeAnimation_Public_Static_Void_String_BlockType_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoFireworks_Public_Static_Void_String_BlockType_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_WearFlyingMountIfNeeded_Public_Static_Void_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_UndressFlyingMountIfNeeded_Public_Static_Void_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerChangedWearableOrWeapon_Public_Static_Void_String_BlockType_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerUndressWearableOrWeapon_Public_Static_Void_String_BlockType_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerChangedWearable_Public_Static_Void_String_AnimationHotSpots_BlockType_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerChangedWeapon_Public_Static_Void_String_AnimationHotSpots_BlockType_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerChangedFamiliar_Public_Static_Void_String_BlockType_String_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerChangedFamiliarName_Public_Static_Void_String_String_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerChangedFamiliarColor_Public_Static_Void_String_BlockType_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ActivateOrDeactivatePerk_Public_Static_Void_String_PerksType_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_UpdateXPLevel_Public_Static_Void_String_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoCardGameWinEffect_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_UpdateMultiplayerMinigameStatistics_Public_Static_Void_String_List_1_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetMultiplayerMinigameStatistics_Public_Static_List_1_Int32_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayFamiliarAnimation_Public_Static_Void_String_FamiliarAnimationNames_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DefaultFaceChange_Public_Static_Void_String_AnimationNames_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ShowFaceAnimation_Public_Static_Void_String_AnimationNames_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoWalkByAnimationToPlayer_Public_Static_Void_String_AnimationNames_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ChangeGender_Public_Static_Void_String_Gender_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ChangeSkinColorIndex_Public_Static_Void_String_Int32_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ChangeCountryCode_Public_Static_Void_String_Int16_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ChangeStatusIcon_Public_Static_Void_String_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetPlayerIdAndNameOfOtherPlayers_Public_Static_List_1_PlayerIdName_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetPlayerIdAndNameOfOtherPlayers_Public_Static_List_1_PlayerIdName_HashSet_1_String_HashSet_1_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetOtherPlayerGameObject_Public_Static_GameObject_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetNetworkPlayerData_Public_Static_PlayerData_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerPoisonStart_Public_Static_Void_String_BlockType_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_PlayerPoisonEnd_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ShowSpeechBubbleFor_Public_Static_Void_String_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_ThrowBlock_Public_Static_Void_String_SelectedTool_BlockType_Vector2i_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_RecallBlock_Public_Static_Void_String_BlockType_Vector2i_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_CanLocalPlayerHitOtherPlayer_Private_Static_Boolean_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_HitOtherPlayer_Public_Static_Boolean_Single_Boolean_Vector3_Vector2i_BlockType_String_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_HitOtherPlayerByButton_Public_Static_Boolean_Single_Boolean_Direction_Vector3_Vector3_Vector2i_Vector2i_BlockType_String_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoGotHitFromOtherPlayer_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_SetNearEnoughtPlayerIndexFromTouchPosition_Private_Static_Int32_Vector3_Vector2i_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetNearEnoughPlayerIdFromTouchPosition_Public_Static_String_Vector3_Vector2i_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetOtherPlayerWorldPosition_Public_Static_Vector3_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetNameWithId_Public_Static_String_String_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetPlayerInfo_Public_Static_PlayerInfo_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DoThrownMessage_Public_Static_Void_String_Vector2i_InventoryKey_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_IncreaseDeathCounter_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_BattleStarted_Public_Static_Void_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_BattleEnded_Public_Static_Void_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_DecreaseItemDurability_Public_Static_Void_String_BlockType_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_IsPlayerFishing_Public_Static_Boolean_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_GetFishermanCount_Public_Static_Int32_Vector2i_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_FishBroadcastMessageStart_Public_Static_Void_String_Vector2i_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_FishBroadcastMessageStrike_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_FishBroadcastMessageMissed_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_FishBroadcastMessageHook_Public_Static_Void_String_Boolean_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_FishBroadcastMessageMinigameWon_Public_Static_Void_String_BlockType_Single_Int32_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_FishBroadcastMessageMinigameCancelled_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_FishBroadcastMessageMinigameLost_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_FishOnArea_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_FishOffArea_Public_Static_Void_String_Single_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_FishRun_Public_Static_Void_String_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_HitSpirit_Public_Static_Boolean_Vector3_Vector2i_BlockType_WorldRandomEventType_0;
+
+	private static readonly System.IntPtr NativeMethodInfoPtr_HitSpiritByButton_Public_Static_Boolean_Direction_Vector3_Vector2i_Vector2i_BlockType_WorldRandomEventType_0;
+
+	public unsafe static List<NetworkPlayer> otherPlayers
+	{
+		get
+		{
+			Unsafe.SkipInit(out System.IntPtr intPtr);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_otherPlayers, (void*)(&intPtr));
+			System.IntPtr intPtr2 = intPtr;
+			return (intPtr2 != (System.IntPtr)0) ? Il2CppObjectPool.Get<List<NetworkPlayer>>(intPtr2) : null;
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_otherPlayers, (void*)IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)list));
+		}
+	}
+
+	public unsafe static int hitOtherPlayerByButtonOtherPlayerIndex
+	{
+		get
+		{
+			Unsafe.SkipInit(out int result);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_hitOtherPlayerByButtonOtherPlayerIndex, (void*)(&result));
+			return result;
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_hitOtherPlayerByButtonOtherPlayerIndex, (void*)(&num));
+		}
+	}
+
+	public unsafe static float hitOtherPlayerByButtonOtherPlayerPositionX
+	{
+		get
+		{
+			Unsafe.SkipInit(out float result);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_hitOtherPlayerByButtonOtherPlayerPositionX, (void*)(&result));
+			return result;
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_hitOtherPlayerByButtonOtherPlayerPositionX, (void*)(&num));
+		}
+	}
+
+	public unsafe static float tempHitOtherPlayerByButtonOtherPlayerPositionX
+	{
+		get
+		{
+			Unsafe.SkipInit(out float result);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_tempHitOtherPlayerByButtonOtherPlayerPositionX, (void*)(&result));
+			return result;
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_tempHitOtherPlayerByButtonOtherPlayerPositionX, (void*)(&num));
+		}
+	}
+
+	public unsafe static int nearEnoughtOtherPlayerIndex
+	{
+		get
+		{
+			Unsafe.SkipInit(out int result);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_nearEnoughtOtherPlayerIndex, (void*)(&result));
+			return result;
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_nearEnoughtOtherPlayerIndex, (void*)(&num));
+		}
+	}
+
+	public unsafe static float nearEnoughtOtherPlayerDistance
+	{
+		get
+		{
+			Unsafe.SkipInit(out float result);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_nearEnoughtOtherPlayerDistance, (void*)(&result));
+			return result;
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_nearEnoughtOtherPlayerDistance, (void*)(&num));
+		}
+	}
+
+	public unsafe static float tempNearEnoughtOtherPlayerDistance
+	{
+		get
+		{
+			Unsafe.SkipInit(out float result);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_tempNearEnoughtOtherPlayerDistance, (void*)(&result));
+			return result;
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_tempNearEnoughtOtherPlayerDistance, (void*)(&num));
+		}
+	}
+
+	public unsafe static Vector3 tempNearEnoughtOtherPlayerCenterPoint
+	{
+		get
+		{
+			Unsafe.SkipInit(out Vector3 result);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_tempNearEnoughtOtherPlayerCenterPoint, (void*)(&result));
+			return result;
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_tempNearEnoughtOtherPlayerCenterPoint, (void*)(&vector));
+		}
+	}
+
+	public unsafe static float tempHitSpiritByButtonSpiritPositionX
+	{
+		get
+		{
+			Unsafe.SkipInit(out float result);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_tempHitSpiritByButtonSpiritPositionX, (void*)(&result));
+			return result;
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_tempHitSpiritByButtonSpiritPositionX, (void*)(&num));
+		}
+	}
+
+	public unsafe static bool hitSpiritBooleanFlag
+	{
+		get
+		{
+			Unsafe.SkipInit(out bool result);
+			IL2CPP.il2cpp_field_static_get_value(NativeFieldInfoPtr_hitSpiritBooleanFlag, (void*)(&result));
+			return result;
+		}
+		set
+		{
+			IL2CPP.il2cpp_field_static_set_value(NativeFieldInfoPtr_hitSpiritBooleanFlag, (void*)(&flag));
+		}
+	}
+
+	static NetworkPlayers()
+	{
+		Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr = IL2CPP.GetIl2CppClass("Assembly-CSharp.dll", "", "NetworkPlayers");
+		IL2CPP.il2cpp_runtime_class_init(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr);
+		NativeFieldInfoPtr_otherPlayers = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, "otherPlayers");
+		NativeFieldInfoPtr_hitOtherPlayerByButtonOtherPlayerIndex = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, "hitOtherPlayerByButtonOtherPlayerIndex");
+		NativeFieldInfoPtr_hitOtherPlayerByButtonOtherPlayerPositionX = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, "hitOtherPlayerByButtonOtherPlayerPositionX");
+		NativeFieldInfoPtr_tempHitOtherPlayerByButtonOtherPlayerPositionX = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, "tempHitOtherPlayerByButtonOtherPlayerPositionX");
+		NativeFieldInfoPtr_nearEnoughtOtherPlayerIndex = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, "nearEnoughtOtherPlayerIndex");
+		NativeFieldInfoPtr_nearEnoughtOtherPlayerDistance = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, "nearEnoughtOtherPlayerDistance");
+		NativeFieldInfoPtr_tempNearEnoughtOtherPlayerDistance = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, "tempNearEnoughtOtherPlayerDistance");
+		NativeFieldInfoPtr_tempNearEnoughtOtherPlayerCenterPoint = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, "tempNearEnoughtOtherPlayerCenterPoint");
+		NativeFieldInfoPtr_tempHitSpiritByButtonSpiritPositionX = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, "tempHitSpiritByButtonSpiritPositionX");
+		NativeFieldInfoPtr_hitSpiritBooleanFlag = IL2CPP.GetIl2CppField(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, "hitSpiritBooleanFlag");
+		NativeMethodInfoPtr_ResetOtherPlayers_Public_Static_Void_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676650);
+		NativeMethodInfoPtr_GetNetworkPlayersCount_Public_Static_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676651);
+		NativeMethodInfoPtr_IsPlayerInWorld_Public_Static_Boolean_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676652);
+		NativeMethodInfoPtr_IfAnyPlayerIsInMapPointCanBlockBeThere_Public_Static_Boolean_Vector2i_BlockType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676653);
+		NativeMethodInfoPtr_GetOtherPlayerHotSpot_Public_Static_BlockType_String_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676654);
+		NativeMethodInfoPtr_GetOtherPlayerMapPoint_Public_Static_Vector2i_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676655);
+		NativeMethodInfoPtr_IsOtherPlayerActive_Public_Static_Boolean_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676656);
+		NativeMethodInfoPtr_IsOtherPlayerPortalAnimationActive_Public_Static_Boolean_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676657);
+		NativeMethodInfoPtr_GetOtherPlayerAnimation_Public_Static_AnimationNames_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676658);
+		NativeMethodInfoPtr_DoHitAnimation_Public_Static_PlayerData_String_Vector2i_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676659);
+		NativeMethodInfoPtr_DoTakeHitFromOtherPlayer_Public_Static_Void_String_String_Boolean_BlockType_Int32_Single_Boolean_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676660);
+		NativeMethodInfoPtr_UsePotionOnRemotePlayer_Public_Static_Void_String_World_PotionData_Int64_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676661);
+		NativeMethodInfoPtr_ResetPotionEffectOnRemotePlayer_Public_Static_Void_String_PotionData_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676662);
+		NativeMethodInfoPtr_ShowHealthBar_Public_Static_Void_String_Single_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676663);
+		NativeMethodInfoPtr_AddNewNetworkPlayer_Public_Static_Void_BSONObject_GameObject_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676664);
+		NativeMethodInfoPtr_AddNewNetworkPlayer_Private_Static_Void_String_ClanMemberRank_ClanFaction_String_String_Int32_Vector3_AnimationNames_Direction_GameObject_List_1_Int32_Int32_Gender_Int32_Int32_Int16_Boolean_String_Boolean_Int32_AdminStatus_Boolean_Int32_Int32_BlockType_String_Boolean_PlayerCostumeType_Int64_Int32_Int64_FishingState_List_1_Int32_List_1_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676665);
+		NativeMethodInfoPtr_HandlePositionMessage_Public_Static_Void_String_Vector3_AnimationNames_Direction_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676666);
+		NativeMethodInfoPtr_HandlePositions_Public_Static_Void_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676667);
+		NativeMethodInfoPtr_HandleActivateBackParticleSystemMessage_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676668);
+		NativeMethodInfoPtr_HandleAudioMessage_Public_Static_Void_String_Int32_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676669);
+		NativeMethodInfoPtr_ResurrectPlayer_Public_Static_Void_String_Vector2i_Single_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676670);
+		NativeMethodInfoPtr_ActivateOutPortal_Public_Static_Void_String_Vector2i_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676671);
+		NativeMethodInfoPtr_ActivateInPortal_Public_Static_Void_String_Vector2i_Single_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676672);
+		NativeMethodInfoPtr_ShowWrenches_Public_Static_Void_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676673);
+		NativeMethodInfoPtr_HideWrenches_Public_Static_Void_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676674);
+		NativeMethodInfoPtr_PlayerLeft_Public_Static_Void_String_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676675);
+		NativeMethodInfoPtr_IsAnyOtherPlayerInDoorPoint_Public_Static_Boolean_Vector2i_PlayerData_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676676);
+		NativeMethodInfoPtr_IsAnyOtherPlayerWithRightsInDoorPoint_Public_Static_Boolean_Vector2i_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676677);
+		NativeMethodInfoPtr_IsAnyOtherPlayerInMapPoint_Public_Static_Boolean_Vector2i_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676678);
+		NativeMethodInfoPtr_PlayerDied_Public_Static_Void_String_BlockType_Vector2i_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676679);
+		NativeMethodInfoPtr_AdminEditModeChanged_Public_Static_Void_String_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676680);
+		NativeMethodInfoPtr_AdminGoThroughDoorsModeChanged_Public_Static_Void_String_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676681);
+		NativeMethodInfoPtr_ModGoThroughDoorsModeChanged_Public_Static_Void_String_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676682);
+		NativeMethodInfoPtr_AdminUnderCoverModeChanged_Public_Static_Void_String_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676683);
+		NativeMethodInfoPtr_PlayerNameChanged_Public_Static_Void_String_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676684);
+		NativeMethodInfoPtr_DoUseScrollEffect_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676685);
+		NativeMethodInfoPtr_DoChangeBackgroundAnimation_Public_Static_Void_String_LayerBackgroundType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676686);
+		NativeMethodInfoPtr_DoChangeWeatherAnimation_Public_Static_Void_String_WeatherType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676687);
+		NativeMethodInfoPtr_DoChangeLightingAnimation_Public_Static_Void_String_LightingType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676688);
+		NativeMethodInfoPtr_DoChangePlayerCostumeAnimation_Public_Static_Void_String_BlockType_DateTime_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676689);
+		NativeMethodInfoPtr_DoResetPlayerCostumeAnimation_Public_Static_Void_String_BlockType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676690);
+		NativeMethodInfoPtr_DoFireworks_Public_Static_Void_String_BlockType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676691);
+		NativeMethodInfoPtr_WearFlyingMountIfNeeded_Public_Static_Void_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676692);
+		NativeMethodInfoPtr_UndressFlyingMountIfNeeded_Public_Static_Void_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676693);
+		NativeMethodInfoPtr_PlayerChangedWearableOrWeapon_Public_Static_Void_String_BlockType_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676694);
+		NativeMethodInfoPtr_PlayerUndressWearableOrWeapon_Public_Static_Void_String_BlockType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676695);
+		NativeMethodInfoPtr_PlayerChangedWearable_Public_Static_Void_String_AnimationHotSpots_BlockType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676696);
+		NativeMethodInfoPtr_PlayerChangedWeapon_Public_Static_Void_String_AnimationHotSpots_BlockType_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676697);
+		NativeMethodInfoPtr_PlayerChangedFamiliar_Public_Static_Void_String_BlockType_String_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676698);
+		NativeMethodInfoPtr_PlayerChangedFamiliarName_Public_Static_Void_String_String_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676699);
+		NativeMethodInfoPtr_PlayerChangedFamiliarColor_Public_Static_Void_String_BlockType_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676700);
+		NativeMethodInfoPtr_ActivateOrDeactivatePerk_Public_Static_Void_String_PerksType_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676701);
+		NativeMethodInfoPtr_UpdateXPLevel_Public_Static_Void_String_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676702);
+		NativeMethodInfoPtr_DoCardGameWinEffect_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676703);
+		NativeMethodInfoPtr_UpdateMultiplayerMinigameStatistics_Public_Static_Void_String_List_1_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676704);
+		NativeMethodInfoPtr_GetMultiplayerMinigameStatistics_Public_Static_List_1_Int32_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676705);
+		NativeMethodInfoPtr_PlayFamiliarAnimation_Public_Static_Void_String_FamiliarAnimationNames_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676706);
+		NativeMethodInfoPtr_DefaultFaceChange_Public_Static_Void_String_AnimationNames_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676707);
+		NativeMethodInfoPtr_ShowFaceAnimation_Public_Static_Void_String_AnimationNames_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676708);
+		NativeMethodInfoPtr_DoWalkByAnimationToPlayer_Public_Static_Void_String_AnimationNames_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676709);
+		NativeMethodInfoPtr_ChangeGender_Public_Static_Void_String_Gender_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676710);
+		NativeMethodInfoPtr_ChangeSkinColorIndex_Public_Static_Void_String_Int32_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676711);
+		NativeMethodInfoPtr_ChangeCountryCode_Public_Static_Void_String_Int16_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676712);
+		NativeMethodInfoPtr_ChangeStatusIcon_Public_Static_Void_String_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676713);
+		NativeMethodInfoPtr_GetPlayerIdAndNameOfOtherPlayers_Public_Static_List_1_PlayerIdName_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676714);
+		NativeMethodInfoPtr_GetPlayerIdAndNameOfOtherPlayers_Public_Static_List_1_PlayerIdName_HashSet_1_String_HashSet_1_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676715);
+		NativeMethodInfoPtr_GetOtherPlayerGameObject_Public_Static_GameObject_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676716);
+		NativeMethodInfoPtr_GetNetworkPlayerData_Public_Static_PlayerData_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676717);
+		NativeMethodInfoPtr_PlayerPoisonStart_Public_Static_Void_String_BlockType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676718);
+		NativeMethodInfoPtr_PlayerPoisonEnd_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676719);
+		NativeMethodInfoPtr_ShowSpeechBubbleFor_Public_Static_Void_String_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676720);
+		NativeMethodInfoPtr_ThrowBlock_Public_Static_Void_String_SelectedTool_BlockType_Vector2i_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676721);
+		NativeMethodInfoPtr_RecallBlock_Public_Static_Void_String_BlockType_Vector2i_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676722);
+		NativeMethodInfoPtr_CanLocalPlayerHitOtherPlayer_Private_Static_Boolean_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676723);
+		NativeMethodInfoPtr_HitOtherPlayer_Public_Static_Boolean_Single_Boolean_Vector3_Vector2i_BlockType_String_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676724);
+		NativeMethodInfoPtr_HitOtherPlayerByButton_Public_Static_Boolean_Single_Boolean_Direction_Vector3_Vector3_Vector2i_Vector2i_BlockType_String_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676725);
+		NativeMethodInfoPtr_DoGotHitFromOtherPlayer_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676726);
+		NativeMethodInfoPtr_SetNearEnoughtPlayerIndexFromTouchPosition_Private_Static_Int32_Vector3_Vector2i_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676727);
+		NativeMethodInfoPtr_GetNearEnoughPlayerIdFromTouchPosition_Public_Static_String_Vector3_Vector2i_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676728);
+		NativeMethodInfoPtr_GetOtherPlayerWorldPosition_Public_Static_Vector3_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676729);
+		NativeMethodInfoPtr_GetNameWithId_Public_Static_String_String_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676730);
+		NativeMethodInfoPtr_GetPlayerInfo_Public_Static_PlayerInfo_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676731);
+		NativeMethodInfoPtr_DoThrownMessage_Public_Static_Void_String_Vector2i_InventoryKey_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676732);
+		NativeMethodInfoPtr_IncreaseDeathCounter_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676733);
+		NativeMethodInfoPtr_BattleStarted_Public_Static_Void_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676734);
+		NativeMethodInfoPtr_BattleEnded_Public_Static_Void_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676735);
+		NativeMethodInfoPtr_DecreaseItemDurability_Public_Static_Void_String_BlockType_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676736);
+		NativeMethodInfoPtr_IsPlayerFishing_Public_Static_Boolean_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676737);
+		NativeMethodInfoPtr_GetFishermanCount_Public_Static_Int32_Vector2i_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676738);
+		NativeMethodInfoPtr_FishBroadcastMessageStart_Public_Static_Void_String_Vector2i_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676739);
+		NativeMethodInfoPtr_FishBroadcastMessageStrike_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676740);
+		NativeMethodInfoPtr_FishBroadcastMessageMissed_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676741);
+		NativeMethodInfoPtr_FishBroadcastMessageHook_Public_Static_Void_String_Boolean_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676742);
+		NativeMethodInfoPtr_FishBroadcastMessageMinigameWon_Public_Static_Void_String_BlockType_Single_Int32_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676743);
+		NativeMethodInfoPtr_FishBroadcastMessageMinigameCancelled_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676744);
+		NativeMethodInfoPtr_FishBroadcastMessageMinigameLost_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676745);
+		NativeMethodInfoPtr_FishOnArea_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676746);
+		NativeMethodInfoPtr_FishOffArea_Public_Static_Void_String_Single_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676747);
+		NativeMethodInfoPtr_FishRun_Public_Static_Void_String_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676748);
+		NativeMethodInfoPtr_HitSpirit_Public_Static_Boolean_Vector3_Vector2i_BlockType_WorldRandomEventType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676749);
+		NativeMethodInfoPtr_HitSpiritByButton_Public_Static_Boolean_Direction_Vector3_Vector2i_Vector2i_BlockType_WorldRandomEventType_0 = IL2CPP.GetIl2CppMethodByToken(Il2CppClassPointerStore<NetworkPlayers>.NativeClassPtr, 100676750);
+	}
+
+	[CallerCount(4)]
+	[CachedScanResults(RefRangeStart = 229164, RefRangeEnd = 229168, XrefRangeStart = 229156, XrefRangeEnd = 229164, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ResetOtherPlayers()
+	{
+		System.IntPtr* ptr = null;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ResetOtherPlayers_Public_Static_Void_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 229168, XrefRangeEnd = 229173, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static int GetNetworkPlayersCount()
+	{
+		System.IntPtr* ptr = null;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetNetworkPlayersCount_Public_Static_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(int*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(8)]
+	[CachedScanResults(RefRangeStart = 229191, RefRangeEnd = 229199, XrefRangeStart = 229173, XrefRangeEnd = 229191, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool IsPlayerInWorld(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_IsPlayerInWorld_Public_Static_Boolean_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(2)]
+	[CachedScanResults(RefRangeStart = 229212, RefRangeEnd = 229214, XrefRangeStart = 229199, XrefRangeEnd = 229212, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool IfAnyPlayerIsInMapPointCanBlockBeThere(Vector2i mapPoint, World.BlockType blockType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = (nint)(&mapPoint);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_IfAnyPlayerIsInMapPointCanBlockBeThere_Public_Static_Boolean_Vector2i_BlockType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(10)]
+	[CachedScanResults(RefRangeStart = 229230, RefRangeEnd = 229240, XrefRangeStart = 229214, XrefRangeEnd = 229230, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static World.BlockType GetOtherPlayerHotSpot(string playerId, int hotSpotIndex)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(playerId);
+		*(int**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &hotSpotIndex;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetOtherPlayerHotSpot_Public_Static_BlockType_String_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(World.BlockType*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(4)]
+	[CachedScanResults(RefRangeStart = 229254, RefRangeEnd = 229258, XrefRangeStart = 229240, XrefRangeEnd = 229254, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static Vector2i GetOtherPlayerMapPoint(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetOtherPlayerMapPoint_Public_Static_Vector2i_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(Vector2i*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229273, RefRangeEnd = 229274, XrefRangeStart = 229258, XrefRangeEnd = 229273, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool IsOtherPlayerActive(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_IsOtherPlayerActive_Public_Static_Boolean_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229287, RefRangeEnd = 229288, XrefRangeStart = 229274, XrefRangeEnd = 229287, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool IsOtherPlayerPortalAnimationActive(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_IsOtherPlayerPortalAnimationActive_Public_Static_Boolean_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229301, RefRangeEnd = 229302, XrefRangeStart = 229288, XrefRangeEnd = 229301, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static AnimationNames GetOtherPlayerAnimation(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetOtherPlayerAnimation_Public_Static_AnimationNames_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(AnimationNames*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229316, RefRangeEnd = 229317, XrefRangeStart = 229302, XrefRangeEnd = 229316, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static PlayerData DoHitAnimation(string otherPlayerId, Vector2i hitPosition, int randomHitTextIndex = -1)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(Vector2i**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &hitPosition;
+		*(int**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &randomHitTextIndex;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoHitAnimation_Public_Static_PlayerData_String_Vector2i_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return (intPtr != (System.IntPtr)0) ? Il2CppObjectPool.Get<PlayerData>(intPtr) : null;
+	}
+
+	[CallerCount(2)]
+	[CachedScanResults(RefRangeStart = 229349, RefRangeEnd = 229351, XrefRangeStart = 229317, XrefRangeEnd = 229349, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoTakeHitFromOtherPlayer(string otherPlayerId, string strikerId, bool doVelocityChange, World.BlockType topArmBlockType, int battleDamage, float healthBarValue, bool invertedControls, int wantedSkinColor)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[8];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(strikerId);
+		*(bool**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &doVelocityChange;
+		*(World.BlockType**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &topArmBlockType;
+		*(int**)((byte*)ptr + checked((nuint)4u * unchecked((nuint)sizeof(System.IntPtr)))) = &battleDamage;
+		*(float**)((byte*)ptr + checked((nuint)5u * unchecked((nuint)sizeof(System.IntPtr)))) = &healthBarValue;
+		*(bool**)((byte*)ptr + checked((nuint)6u * unchecked((nuint)sizeof(System.IntPtr)))) = &invertedControls;
+		*(int**)((byte*)ptr + checked((nuint)7u * unchecked((nuint)sizeof(System.IntPtr)))) = &wantedSkinColor;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoTakeHitFromOtherPlayer_Public_Static_Void_String_String_Boolean_BlockType_Int32_Single_Boolean_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 229351, XrefRangeEnd = 229374, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void UsePotionOnRemotePlayer(string userID, World world, PotionDatas.PotionData potionData, long endTimeTicks)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[4];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(userID);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)world);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)potionData);
+		*(long**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &endTimeTicks;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_UsePotionOnRemotePlayer_Public_Static_Void_String_World_PotionData_Int64_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229399, RefRangeEnd = 229400, XrefRangeStart = 229374, XrefRangeEnd = 229399, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ResetPotionEffectOnRemotePlayer(string userID, PotionDatas.PotionData potionData)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(userID);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)potionData);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ResetPotionEffectOnRemotePlayer_Public_Static_Void_String_PotionData_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229422, RefRangeEnd = 229423, XrefRangeStart = 229400, XrefRangeEnd = 229422, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ShowHealthBar(string otherPlayerId, float healthBarValue)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(float**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &healthBarValue;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ShowHealthBar_Public_Static_Void_String_Single_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229681, RefRangeEnd = 229682, XrefRangeStart = 229423, XrefRangeEnd = 229681, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void AddNewNetworkPlayer(BSONObject networkPlayerData, GameObject playerPrefab)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)networkPlayerData);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)playerPrefab);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_AddNewNetworkPlayer_Public_Static_Void_BSONObject_GameObject_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229881, RefRangeEnd = 229882, XrefRangeStart = 229682, XrefRangeEnd = 229881, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void AddNewNetworkPlayer(string otherPlayerClientId, ClanMemberRank clanMemberRank, ClanFaction clanFaction, string clanName, string clanTag, int clanID, Vector3 newPos, AnimationNames animationNames, Player.Direction direction, GameObject playerPrefab, List<int> hotSpots, int weaponDurability, PlayerData.Gender gender, int skinColorIndex, int defaultFaceAnimationIndex, short countryCode, bool isVIP, string userName, bool cameFromPortal, int overHeadStatusIcon, PlayerData.AdminStatus playerAdminStatus, bool playerAdminEditMode, int xpLevel, int skinColorIndexBeforeOverride, World.BlockType familiarBlockType, string familiarName, bool isFamiliarMaxLevel, PlayerCostumeType playerCostumeType, long playerCostumeEndTime, int playerBuffType, long playerBuffEndTime, FishingState playerFishingState, List<int> playerActivePerks, List<int> multiplayerMinigameStatistics)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[34];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerClientId);
+		*(ClanMemberRank**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &clanMemberRank;
+		*(ClanFaction**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &clanFaction;
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(clanName);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)4u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(clanTag);
+		*(int**)((byte*)ptr + checked((nuint)5u * unchecked((nuint)sizeof(System.IntPtr)))) = &clanID;
+		*(Vector3**)((byte*)ptr + checked((nuint)6u * unchecked((nuint)sizeof(System.IntPtr)))) = &newPos;
+		*(AnimationNames**)((byte*)ptr + checked((nuint)7u * unchecked((nuint)sizeof(System.IntPtr)))) = &animationNames;
+		*(Player.Direction**)((byte*)ptr + checked((nuint)8u * unchecked((nuint)sizeof(System.IntPtr)))) = &direction;
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)9u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)playerPrefab);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)10u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)hotSpots);
+		*(int**)((byte*)ptr + checked((nuint)11u * unchecked((nuint)sizeof(System.IntPtr)))) = &weaponDurability;
+		*(PlayerData.Gender**)((byte*)ptr + checked((nuint)12u * unchecked((nuint)sizeof(System.IntPtr)))) = &gender;
+		*(int**)((byte*)ptr + checked((nuint)13u * unchecked((nuint)sizeof(System.IntPtr)))) = &skinColorIndex;
+		*(int**)((byte*)ptr + checked((nuint)14u * unchecked((nuint)sizeof(System.IntPtr)))) = &defaultFaceAnimationIndex;
+		*(short**)((byte*)ptr + checked((nuint)15u * unchecked((nuint)sizeof(System.IntPtr)))) = &countryCode;
+		*(bool**)((byte*)ptr + checked((nuint)16u * unchecked((nuint)sizeof(System.IntPtr)))) = &isVIP;
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)17u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(userName);
+		*(bool**)((byte*)ptr + checked((nuint)18u * unchecked((nuint)sizeof(System.IntPtr)))) = &cameFromPortal;
+		*(int**)((byte*)ptr + checked((nuint)19u * unchecked((nuint)sizeof(System.IntPtr)))) = &overHeadStatusIcon;
+		*(PlayerData.AdminStatus**)((byte*)ptr + checked((nuint)20u * unchecked((nuint)sizeof(System.IntPtr)))) = &playerAdminStatus;
+		*(bool**)((byte*)ptr + checked((nuint)21u * unchecked((nuint)sizeof(System.IntPtr)))) = &playerAdminEditMode;
+		*(int**)((byte*)ptr + checked((nuint)22u * unchecked((nuint)sizeof(System.IntPtr)))) = &xpLevel;
+		*(int**)((byte*)ptr + checked((nuint)23u * unchecked((nuint)sizeof(System.IntPtr)))) = &skinColorIndexBeforeOverride;
+		*(World.BlockType**)((byte*)ptr + checked((nuint)24u * unchecked((nuint)sizeof(System.IntPtr)))) = &familiarBlockType;
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)25u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(familiarName);
+		*(bool**)((byte*)ptr + checked((nuint)26u * unchecked((nuint)sizeof(System.IntPtr)))) = &isFamiliarMaxLevel;
+		*(PlayerCostumeType**)((byte*)ptr + checked((nuint)27u * unchecked((nuint)sizeof(System.IntPtr)))) = &playerCostumeType;
+		*(long**)((byte*)ptr + checked((nuint)28u * unchecked((nuint)sizeof(System.IntPtr)))) = &playerCostumeEndTime;
+		*(int**)((byte*)ptr + checked((nuint)29u * unchecked((nuint)sizeof(System.IntPtr)))) = &playerBuffType;
+		*(long**)((byte*)ptr + checked((nuint)30u * unchecked((nuint)sizeof(System.IntPtr)))) = &playerBuffEndTime;
+		*(FishingState**)((byte*)ptr + checked((nuint)31u * unchecked((nuint)sizeof(System.IntPtr)))) = &playerFishingState;
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)32u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)playerActivePerks);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)33u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)multiplayerMinigameStatistics);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_AddNewNetworkPlayer_Private_Static_Void_String_ClanMemberRank_ClanFaction_String_String_Int32_Vector3_AnimationNames_Direction_GameObject_List_1_Int32_Int32_Gender_Int32_Int32_Int16_Boolean_String_Boolean_Int32_AdminStatus_Boolean_Int32_Int32_BlockType_String_Boolean_PlayerCostumeType_Int64_Int32_Int64_FishingState_List_1_Int32_List_1_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229896, RefRangeEnd = 229897, XrefRangeStart = 229882, XrefRangeEnd = 229896, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void HandlePositionMessage(string otherPlayerClientId, Vector3 newPos, AnimationNames animationNames, Player.Direction direction, bool teleport)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[5];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerClientId);
+		*(Vector3**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &newPos;
+		*(AnimationNames**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &animationNames;
+		*(Player.Direction**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &direction;
+		*(bool**)((byte*)ptr + checked((nuint)4u * unchecked((nuint)sizeof(System.IntPtr)))) = &teleport;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_HandlePositionMessage_Public_Static_Void_String_Vector3_AnimationNames_Direction_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229912, RefRangeEnd = 229913, XrefRangeStart = 229897, XrefRangeEnd = 229912, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void HandlePositions()
+	{
+		System.IntPtr* ptr = null;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_HandlePositions_Public_Static_Void_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229927, RefRangeEnd = 229928, XrefRangeStart = 229913, XrefRangeEnd = 229927, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void HandleActivateBackParticleSystemMessage(string otherPlayerClientId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerClientId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_HandleActivateBackParticleSystemMessage_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229942, RefRangeEnd = 229943, XrefRangeStart = 229928, XrefRangeEnd = 229942, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void HandleAudioMessage(string otherPlayerClientId, int audioTypeInt, int audioBlockTypeInt)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerClientId);
+		*(int**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &audioTypeInt;
+		*(int**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &audioBlockTypeInt;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_HandleAudioMessage_Public_Static_Void_String_Int32_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229957, RefRangeEnd = 229958, XrefRangeStart = 229943, XrefRangeEnd = 229957, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ResurrectPlayer(string otherPlayerId, Vector2i mapPoint, float healthBarValue)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(Vector2i**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		*(float**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &healthBarValue;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ResurrectPlayer_Public_Static_Void_String_Vector2i_Single_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229972, RefRangeEnd = 229973, XrefRangeStart = 229958, XrefRangeEnd = 229972, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ActivateOutPortal(string otherPlayerId, Vector2i mapPoint)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(Vector2i**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ActivateOutPortal_Public_Static_Void_String_Vector2i_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 229987, RefRangeEnd = 229988, XrefRangeStart = 229973, XrefRangeEnd = 229987, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ActivateInPortal(string otherPlayerId, Vector2i mapPoint, float healthBarValue)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(Vector2i**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		*(float**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &healthBarValue;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ActivateInPortal_Public_Static_Void_String_Vector2i_Single_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 229988, XrefRangeEnd = 229998, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ShowWrenches()
+	{
+		System.IntPtr* ptr = null;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ShowWrenches_Public_Static_Void_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 229998, XrefRangeEnd = 230008, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void HideWrenches()
+	{
+		System.IntPtr* ptr = null;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_HideWrenches_Public_Static_Void_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230138, RefRangeEnd = 230139, XrefRangeStart = 230008, XrefRangeEnd = 230138, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerLeft(string otherPlayerId, int info)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(int**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &info;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerLeft_Public_Static_Void_String_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230156, RefRangeEnd = 230157, XrefRangeStart = 230139, XrefRangeEnd = 230156, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool IsAnyOtherPlayerInDoorPoint(Vector2i mapPoint, PlayerData playerData)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = (nint)(&mapPoint);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)playerData);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_IsAnyOtherPlayerInDoorPoint_Public_Static_Boolean_Vector2i_PlayerData_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230194, RefRangeEnd = 230195, XrefRangeStart = 230157, XrefRangeEnd = 230194, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool IsAnyOtherPlayerWithRightsInDoorPoint(Vector2i mapPoint)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = (nint)(&mapPoint);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_IsAnyOtherPlayerWithRightsInDoorPoint_Public_Static_Boolean_Vector2i_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230223, RefRangeEnd = 230224, XrefRangeStart = 230195, XrefRangeEnd = 230223, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool IsAnyOtherPlayerInMapPoint(Vector2i mapPoint, string myPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = (nint)(&mapPoint);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(myPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_IsAnyOtherPlayerInMapPoint_Public_Static_Boolean_Vector2i_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230238, RefRangeEnd = 230239, XrefRangeStart = 230224, XrefRangeEnd = 230238, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerDied(string otherPlayerId, World.BlockType hitFromBlockBlockType, Vector2i hitFromBlockMapPoint)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &hitFromBlockBlockType;
+		*(Vector2i**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &hitFromBlockMapPoint;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerDied_Public_Static_Void_String_BlockType_Vector2i_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230270, RefRangeEnd = 230271, XrefRangeStart = 230239, XrefRangeEnd = 230270, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void AdminEditModeChanged(string otherPlayerId, bool editModeValue)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(bool**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &editModeValue;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_AdminEditModeChanged_Public_Static_Void_String_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230302, RefRangeEnd = 230303, XrefRangeStart = 230271, XrefRangeEnd = 230302, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void AdminGoThroughDoorsModeChanged(string otherPlayerId, bool goThroughDoorsModeValue)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(bool**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &goThroughDoorsModeValue;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_AdminGoThroughDoorsModeChanged_Public_Static_Void_String_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230334, RefRangeEnd = 230335, XrefRangeStart = 230303, XrefRangeEnd = 230334, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ModGoThroughDoorsModeChanged(string otherPlayerId, bool goThroughDoorsModeValue)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(bool**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &goThroughDoorsModeValue;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ModGoThroughDoorsModeChanged_Public_Static_Void_String_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230366, RefRangeEnd = 230367, XrefRangeStart = 230335, XrefRangeEnd = 230366, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void AdminUnderCoverModeChanged(string otherPlayerId, bool undercoverModeValue)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(bool**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &undercoverModeValue;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_AdminUnderCoverModeChanged_Public_Static_Void_String_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230399, RefRangeEnd = 230400, XrefRangeStart = 230367, XrefRangeEnd = 230399, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerNameChanged(string otherPlayerId, string newName)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(newName);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerNameChanged_Public_Static_Void_String_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230414, RefRangeEnd = 230415, XrefRangeStart = 230400, XrefRangeEnd = 230414, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoUseScrollEffect(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoUseScrollEffect_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230429, RefRangeEnd = 230430, XrefRangeStart = 230415, XrefRangeEnd = 230429, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoChangeBackgroundAnimation(string otherPlayerId, World.LayerBackgroundType backgroundType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.LayerBackgroundType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &backgroundType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoChangeBackgroundAnimation_Public_Static_Void_String_LayerBackgroundType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230444, RefRangeEnd = 230445, XrefRangeStart = 230430, XrefRangeEnd = 230444, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoChangeWeatherAnimation(string otherPlayerId, World.WeatherType weatherType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.WeatherType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &weatherType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoChangeWeatherAnimation_Public_Static_Void_String_WeatherType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230459, RefRangeEnd = 230460, XrefRangeStart = 230445, XrefRangeEnd = 230459, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoChangeLightingAnimation(string otherPlayerId, World.LightingType lightingType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.LightingType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &lightingType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoChangeLightingAnimation_Public_Static_Void_String_LightingType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230474, RefRangeEnd = 230475, XrefRangeStart = 230460, XrefRangeEnd = 230474, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoChangePlayerCostumeAnimation(string otherPlayerId, World.BlockType blockType, Il2CppSystem.DateTime endTime)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		*(Il2CppSystem.DateTime**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &endTime;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoChangePlayerCostumeAnimation_Public_Static_Void_String_BlockType_DateTime_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230489, RefRangeEnd = 230490, XrefRangeStart = 230475, XrefRangeEnd = 230489, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoResetPlayerCostumeAnimation(string otherPlayerId, World.BlockType blockType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoResetPlayerCostumeAnimation_Public_Static_Void_String_BlockType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230504, RefRangeEnd = 230505, XrefRangeStart = 230490, XrefRangeEnd = 230504, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoFireworks(string otherPlayerId, World.BlockType blockType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoFireworks_Public_Static_Void_String_BlockType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 230505, XrefRangeEnd = 230515, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void WearFlyingMountIfNeeded()
+	{
+		System.IntPtr* ptr = null;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_WearFlyingMountIfNeeded_Public_Static_Void_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 230515, XrefRangeEnd = 230526, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void UndressFlyingMountIfNeeded()
+	{
+		System.IntPtr* ptr = null;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_UndressFlyingMountIfNeeded_Public_Static_Void_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230543, RefRangeEnd = 230544, XrefRangeStart = 230526, XrefRangeEnd = 230543, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerChangedWearableOrWeapon(string otherPlayerId, World.BlockType blockType, int durability)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		*(int**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &durability;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerChangedWearableOrWeapon_Public_Static_Void_String_BlockType_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230561, RefRangeEnd = 230562, XrefRangeStart = 230544, XrefRangeEnd = 230561, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerUndressWearableOrWeapon(string otherPlayerId, World.BlockType originalBlockType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &originalBlockType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerUndressWearableOrWeapon_Public_Static_Void_String_BlockType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230579, RefRangeEnd = 230580, XrefRangeStart = 230562, XrefRangeEnd = 230579, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerChangedWearable(string otherPlayerId, AnimationHotSpots animationHotSpot, World.BlockType blockType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(AnimationHotSpots**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &animationHotSpot;
+		*(World.BlockType**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerChangedWearable_Public_Static_Void_String_AnimationHotSpots_BlockType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230597, RefRangeEnd = 230598, XrefRangeStart = 230580, XrefRangeEnd = 230597, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerChangedWeapon(string otherPlayerId, AnimationHotSpots animationHotSpot, World.BlockType blockType, int durability)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[4];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(AnimationHotSpots**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &animationHotSpot;
+		*(World.BlockType**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		*(int**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &durability;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerChangedWeapon_Public_Static_Void_String_AnimationHotSpots_BlockType_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230617, RefRangeEnd = 230618, XrefRangeStart = 230598, XrefRangeEnd = 230617, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerChangedFamiliar(string otherPlayerId, World.BlockType blockType, string familiarName, bool isMaxLevel)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[4];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(familiarName);
+		*(bool**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &isMaxLevel;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerChangedFamiliar_Public_Static_Void_String_BlockType_String_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230643, RefRangeEnd = 230644, XrefRangeStart = 230618, XrefRangeEnd = 230643, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerChangedFamiliarName(string otherPlayerId, string familiarName, bool isMaxLevel)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(familiarName);
+		*(bool**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &isMaxLevel;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerChangedFamiliarName_Public_Static_Void_String_String_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230668, RefRangeEnd = 230669, XrefRangeStart = 230644, XrefRangeEnd = 230668, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerChangedFamiliarColor(string otherPlayerId, World.BlockType blockType, bool isMaxLevel)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		*(bool**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &isMaxLevel;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerChangedFamiliarColor_Public_Static_Void_String_BlockType_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 230669, XrefRangeEnd = 230690, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ActivateOrDeactivatePerk(string otherPlayerId, PerksType perk, bool activate)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(PerksType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &perk;
+		*(bool**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &activate;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ActivateOrDeactivatePerk_Public_Static_Void_String_PerksType_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230712, RefRangeEnd = 230713, XrefRangeStart = 230690, XrefRangeEnd = 230712, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void UpdateXPLevel(string otherPlayerId, int xpLevel)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(int**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &xpLevel;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_UpdateXPLevel_Public_Static_Void_String_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 230713, XrefRangeEnd = 230727, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoCardGameWinEffect(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoCardGameWinEffect_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230741, RefRangeEnd = 230742, XrefRangeStart = 230727, XrefRangeEnd = 230741, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void UpdateMultiplayerMinigameStatistics(string otherPlayerId, List<int> stats)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)stats);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_UpdateMultiplayerMinigameStatistics_Public_Static_Void_String_List_1_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 230742, XrefRangeEnd = 230756, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static List<int> GetMultiplayerMinigameStatistics(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetMultiplayerMinigameStatistics_Public_Static_List_1_Int32_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return (intPtr != (System.IntPtr)0) ? Il2CppObjectPool.Get<List<int>>(intPtr) : null;
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230770, RefRangeEnd = 230771, XrefRangeStart = 230756, XrefRangeEnd = 230770, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayFamiliarAnimation(string otherPlayerId, FamiliarAnimationNames familiarAnimationNames)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(FamiliarAnimationNames**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &familiarAnimationNames;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayFamiliarAnimation_Public_Static_Void_String_FamiliarAnimationNames_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230791, RefRangeEnd = 230792, XrefRangeStart = 230771, XrefRangeEnd = 230791, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DefaultFaceChange(string otherPlayerId, AnimationNames animationNames)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(AnimationNames**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &animationNames;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DefaultFaceChange_Public_Static_Void_String_AnimationNames_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230806, RefRangeEnd = 230807, XrefRangeStart = 230792, XrefRangeEnd = 230806, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ShowFaceAnimation(string otherPlayerId, AnimationNames animationNames)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(AnimationNames**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &animationNames;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ShowFaceAnimation_Public_Static_Void_String_AnimationNames_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230821, RefRangeEnd = 230822, XrefRangeStart = 230807, XrefRangeEnd = 230821, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoWalkByAnimationToPlayer(string otherPlayerId, AnimationNames animationNames)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(AnimationNames**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &animationNames;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoWalkByAnimationToPlayer_Public_Static_Void_String_AnimationNames_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230838, RefRangeEnd = 230839, XrefRangeStart = 230822, XrefRangeEnd = 230838, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ChangeGender(string otherPlayerId, PlayerData.Gender newGender)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(PlayerData.Gender**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &newGender;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ChangeGender_Public_Static_Void_String_Gender_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230861, RefRangeEnd = 230862, XrefRangeStart = 230839, XrefRangeEnd = 230861, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ChangeSkinColorIndex(string otherPlayerId, int newSkinColorIndex, int skinColorIndexBeforeOverride)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(int**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &newSkinColorIndex;
+		*(int**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &skinColorIndexBeforeOverride;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ChangeSkinColorIndex_Public_Static_Void_String_Int32_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 230880, RefRangeEnd = 230881, XrefRangeStart = 230862, XrefRangeEnd = 230880, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ChangeCountryCode(string otherPlayerId, short newCountryCode)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(short**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &newCountryCode;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ChangeCountryCode_Public_Static_Void_String_Int16_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 230881, XrefRangeEnd = 230894, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ChangeStatusIcon(string otherPlayerId, int newStatusIcon)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(int**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &newStatusIcon;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ChangeStatusIcon_Public_Static_Void_String_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(14)]
+	[CachedScanResults(RefRangeStart = 230924, RefRangeEnd = 230938, XrefRangeStart = 230894, XrefRangeEnd = 230924, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static List<PlayerIdName> GetPlayerIdAndNameOfOtherPlayers()
+	{
+		System.IntPtr* ptr = null;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetPlayerIdAndNameOfOtherPlayers_Public_Static_List_1_PlayerIdName_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return (intPtr != (System.IntPtr)0) ? Il2CppObjectPool.Get<List<PlayerIdName>>(intPtr) : null;
+	}
+
+	[CallerCount(2)]
+	[CachedScanResults(RefRangeStart = 230977, RefRangeEnd = 230979, XrefRangeStart = 230938, XrefRangeEnd = 230977, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static List<PlayerIdName> GetPlayerIdAndNameOfOtherPlayers(HashSet<string> ignoreTheseIds, HashSet<string> ignoreTheseMinorIds = null)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)ignoreTheseIds);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.Il2CppObjectBaseToPtr((Il2CppObjectBase)(object)ignoreTheseMinorIds);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetPlayerIdAndNameOfOtherPlayers_Public_Static_List_1_PlayerIdName_HashSet_1_String_HashSet_1_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return (intPtr != (System.IntPtr)0) ? Il2CppObjectPool.Get<List<PlayerIdName>>(intPtr) : null;
+	}
+
+	[CallerCount(17)]
+	[CachedScanResults(RefRangeStart = 230992, RefRangeEnd = 231009, XrefRangeStart = 230979, XrefRangeEnd = 230992, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static GameObject GetOtherPlayerGameObject(string userID)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(userID);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetOtherPlayerGameObject_Public_Static_GameObject_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return (intPtr != (System.IntPtr)0) ? Il2CppObjectPool.Get<GameObject>(intPtr) : null;
+	}
+
+	[CallerCount(61)]
+	[CachedScanResults(RefRangeStart = 231022, RefRangeEnd = 231083, XrefRangeStart = 231009, XrefRangeEnd = 231022, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static PlayerData GetNetworkPlayerData(string userID)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(userID);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetNetworkPlayerData_Public_Static_PlayerData_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return (intPtr != (System.IntPtr)0) ? Il2CppObjectPool.Get<PlayerData>(intPtr) : null;
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231097, RefRangeEnd = 231098, XrefRangeStart = 231083, XrefRangeEnd = 231097, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerPoisonStart(string playerID, World.BlockType causeBlockType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(playerID);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &causeBlockType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerPoisonStart_Public_Static_Void_String_BlockType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231112, RefRangeEnd = 231113, XrefRangeStart = 231098, XrefRangeEnd = 231112, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void PlayerPoisonEnd(string playerID)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(playerID);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_PlayerPoisonEnd_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231149, RefRangeEnd = 231150, XrefRangeStart = 231113, XrefRangeEnd = 231149, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ShowSpeechBubbleFor(string userID, string message)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(userID);
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(message);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ShowSpeechBubbleFor_Public_Static_Void_String_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(2)]
+	[CachedScanResults(RefRangeStart = 231164, RefRangeEnd = 231166, XrefRangeStart = 231150, XrefRangeEnd = 231164, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void ThrowBlock(string userID, WorldController.SelectedTool selectedTool, World.BlockType blockType, Vector2i mapPoint)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[4];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(userID);
+		*(WorldController.SelectedTool**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &selectedTool;
+		*(World.BlockType**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		*(Vector2i**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_ThrowBlock_Public_Static_Void_String_SelectedTool_BlockType_Vector2i_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 231166, XrefRangeEnd = 231180, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void RecallBlock(string userID, World.BlockType recallBlockType, Vector2i mapPoint)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(userID);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &recallBlockType;
+		*(Vector2i**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_RecallBlock_Public_Static_Void_String_BlockType_Vector2i_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(3)]
+	[CachedScanResults(RefRangeStart = 231241, RefRangeEnd = 231244, XrefRangeStart = 231180, XrefRangeEnd = 231241, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool CanLocalPlayerHitOtherPlayer(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_CanLocalPlayerHitOtherPlayer_Private_Static_Boolean_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 231244, XrefRangeEnd = 231257, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool HitOtherPlayer(float timeToWait, bool doTouchBlockIndicatorEffect, Vector3 touchPoint, Vector2i mapPoint, World.BlockType topArmBlockType, string playerId, bool isTouchingBlock)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[7];
+		*ptr = (nint)(&timeToWait);
+		*(bool**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &doTouchBlockIndicatorEffect;
+		*(Vector3**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &touchPoint;
+		*(Vector2i**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		*(World.BlockType**)((byte*)ptr + checked((nuint)4u * unchecked((nuint)sizeof(System.IntPtr)))) = &topArmBlockType;
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)5u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(playerId);
+		*(bool**)((byte*)ptr + checked((nuint)6u * unchecked((nuint)sizeof(System.IntPtr)))) = &isTouchingBlock;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_HitOtherPlayer_Public_Static_Boolean_Single_Boolean_Vector3_Vector2i_BlockType_String_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231418, RefRangeEnd = 231419, XrefRangeStart = 231257, XrefRangeEnd = 231418, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool HitOtherPlayerByButton(float timeToWait, bool doTouchBlockIndicatorEffect, Player.Direction direction, Vector3 hitterPoint, Vector3 touchPoint, Vector2i hitterMapPoint, Vector2i mapPoint, World.BlockType topArmBlockType, string playerId, bool isTouchingBlock)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[10];
+		*ptr = (nint)(&timeToWait);
+		*(bool**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &doTouchBlockIndicatorEffect;
+		*(Player.Direction**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &direction;
+		*(Vector3**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &hitterPoint;
+		*(Vector3**)((byte*)ptr + checked((nuint)4u * unchecked((nuint)sizeof(System.IntPtr)))) = &touchPoint;
+		*(Vector2i**)((byte*)ptr + checked((nuint)5u * unchecked((nuint)sizeof(System.IntPtr)))) = &hitterMapPoint;
+		*(Vector2i**)((byte*)ptr + checked((nuint)6u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		*(World.BlockType**)((byte*)ptr + checked((nuint)7u * unchecked((nuint)sizeof(System.IntPtr)))) = &topArmBlockType;
+		*(System.IntPtr*)((byte*)ptr + checked((nuint)8u * unchecked((nuint)sizeof(System.IntPtr)))) = IL2CPP.ManagedStringToIl2Cpp(playerId);
+		*(bool**)((byte*)ptr + checked((nuint)9u * unchecked((nuint)sizeof(System.IntPtr)))) = &isTouchingBlock;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_HitOtherPlayerByButton_Public_Static_Boolean_Single_Boolean_Direction_Vector3_Vector3_Vector2i_Vector2i_BlockType_String_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231432, RefRangeEnd = 231433, XrefRangeStart = 231419, XrefRangeEnd = 231432, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoGotHitFromOtherPlayer(string userID)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(userID);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoGotHitFromOtherPlayer_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(3)]
+	[CachedScanResults(RefRangeStart = 231500, RefRangeEnd = 231503, XrefRangeStart = 231433, XrefRangeEnd = 231500, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static int SetNearEnoughtPlayerIndexFromTouchPosition(Vector3 touchPoint, Vector2i mapPoint, bool isHitting)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = (nint)(&touchPoint);
+		*(Vector2i**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		*(bool**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &isHitting;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_SetNearEnoughtPlayerIndexFromTouchPosition_Private_Static_Int32_Vector3_Vector2i_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(int*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 231503, XrefRangeEnd = 231511, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static string GetNearEnoughPlayerIdFromTouchPosition(Vector3 touchPoint, Vector2i mapPoint)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = (nint)(&touchPoint);
+		*(Vector2i**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetNearEnoughPlayerIdFromTouchPosition_Public_Static_String_Vector3_Vector2i_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return IL2CPP.Il2CppStringToManaged(intPtr);
+	}
+
+	[CallerCount(2)]
+	[CachedScanResults(RefRangeStart = 231524, RefRangeEnd = 231526, XrefRangeStart = 231511, XrefRangeEnd = 231524, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static Vector3 GetOtherPlayerWorldPosition(string playerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(playerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetOtherPlayerWorldPosition_Public_Static_Vector3_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(Vector3*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(25)]
+	[CachedScanResults(RefRangeStart = 231553, RefRangeEnd = 231578, XrefRangeStart = 231526, XrefRangeEnd = 231553, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static string GetNameWithId(string playerId, bool checkForUndercover = false)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(playerId);
+		*(bool**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &checkForUndercover;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetNameWithId_Public_Static_String_String_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return IL2CPP.Il2CppStringToManaged(intPtr);
+	}
+
+	[CallerCount(8)]
+	[CachedScanResults(RefRangeStart = 231622, RefRangeEnd = 231630, XrefRangeStart = 231578, XrefRangeEnd = 231622, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static NetworkPlayer.PlayerInfo GetPlayerInfo(string playerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(playerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetPlayerInfo_Public_Static_PlayerInfo_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return (intPtr != (System.IntPtr)0) ? Il2CppObjectPool.Get<NetworkPlayer.PlayerInfo>(intPtr) : null;
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231645, RefRangeEnd = 231646, XrefRangeStart = 231630, XrefRangeEnd = 231645, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DoThrownMessage(string playerId, Vector2i targetMapPoints, PlayerData.InventoryKey ik)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(playerId);
+		*(Vector2i**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &targetMapPoints;
+		*(PlayerData.InventoryKey**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &ik;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DoThrownMessage_Public_Static_Void_String_Vector2i_InventoryKey_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231661, RefRangeEnd = 231662, XrefRangeStart = 231646, XrefRangeEnd = 231661, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void IncreaseDeathCounter(string playerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(playerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_IncreaseDeathCounter_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 231662, XrefRangeEnd = 231672, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void BattleStarted()
+	{
+		System.IntPtr* ptr = null;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_BattleStarted_Public_Static_Void_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 231672, XrefRangeEnd = 231682, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void BattleEnded()
+	{
+		System.IntPtr* ptr = null;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_BattleEnded_Public_Static_Void_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(2)]
+	[CachedScanResults(RefRangeStart = 231701, RefRangeEnd = 231703, XrefRangeStart = 231682, XrefRangeEnd = 231701, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void DecreaseItemDurability(string playerId, World.BlockType topArmBlockType, int durabilityReduction)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[3];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(playerId);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &topArmBlockType;
+		*(int**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &durabilityReduction;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_DecreaseItemDurability_Public_Static_Void_String_BlockType_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(4)]
+	[CachedScanResults(RefRangeStart = 231717, RefRangeEnd = 231721, XrefRangeStart = 231703, XrefRangeEnd = 231717, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool IsPlayerFishing(string playerID)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(playerID);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_IsPlayerFishing_Public_Static_Boolean_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(0)]
+	[CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, XrefRangeStart = 231721, XrefRangeEnd = 231737, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static int GetFishermanCount(Vector2i mapPoint)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = (nint)(&mapPoint);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_GetFishermanCount_Public_Static_Int32_Vector2i_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(int*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231751, RefRangeEnd = 231752, XrefRangeStart = 231737, XrefRangeEnd = 231751, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void FishBroadcastMessageStart(string otherPlayerId, Vector2i mapPoint)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(Vector2i**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_FishBroadcastMessageStart_Public_Static_Void_String_Vector2i_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231766, RefRangeEnd = 231767, XrefRangeStart = 231752, XrefRangeEnd = 231766, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void FishBroadcastMessageStrike(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_FishBroadcastMessageStrike_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231781, RefRangeEnd = 231782, XrefRangeStart = 231767, XrefRangeEnd = 231781, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void FishBroadcastMessageMissed(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_FishBroadcastMessageMissed_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231796, RefRangeEnd = 231797, XrefRangeStart = 231782, XrefRangeEnd = 231796, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void FishBroadcastMessageHook(string otherPlayerId, bool success)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(bool**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &success;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_FishBroadcastMessageHook_Public_Static_Void_String_Boolean_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231811, RefRangeEnd = 231812, XrefRangeStart = 231797, XrefRangeEnd = 231811, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void FishBroadcastMessageMinigameWon(string otherPlayerId, World.BlockType blockType, float weight, int record)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[4];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(World.BlockType**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &blockType;
+		*(float**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &weight;
+		*(int**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &record;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_FishBroadcastMessageMinigameWon_Public_Static_Void_String_BlockType_Single_Int32_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231826, RefRangeEnd = 231827, XrefRangeStart = 231812, XrefRangeEnd = 231826, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void FishBroadcastMessageMinigameCancelled(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_FishBroadcastMessageMinigameCancelled_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231841, RefRangeEnd = 231842, XrefRangeStart = 231827, XrefRangeEnd = 231841, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void FishBroadcastMessageMinigameLost(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_FishBroadcastMessageMinigameLost_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231856, RefRangeEnd = 231857, XrefRangeStart = 231842, XrefRangeEnd = 231856, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void FishOnArea(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_FishOnArea_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231871, RefRangeEnd = 231872, XrefRangeStart = 231857, XrefRangeEnd = 231871, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void FishOffArea(string otherPlayerId, float distance)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[2];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		*(float**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &distance;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_FishOffArea_Public_Static_Void_String_Single_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231886, RefRangeEnd = 231887, XrefRangeStart = 231872, XrefRangeEnd = 231886, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static void FishRun(string otherPlayerId)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[1];
+		*ptr = IL2CPP.ManagedStringToIl2Cpp(otherPlayerId);
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_FishRun_Public_Static_Void_String_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231900, RefRangeEnd = 231901, XrefRangeStart = 231887, XrefRangeEnd = 231900, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool HitSpirit(Vector3 touchPoint, Vector2i mapPoint, World.BlockType topArmBlockType, WorldRandomEventType worldRandomEventType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[4];
+		*ptr = (nint)(&touchPoint);
+		*(Vector2i**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		*(World.BlockType**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &topArmBlockType;
+		*(WorldRandomEventType**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &worldRandomEventType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_HitSpirit_Public_Static_Boolean_Vector3_Vector2i_BlockType_WorldRandomEventType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	[CallerCount(1)]
+	[CachedScanResults(RefRangeStart = 231939, RefRangeEnd = 231940, XrefRangeStart = 231901, XrefRangeEnd = 231939, MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
+	public unsafe static bool HitSpiritByButton(Player.Direction direction, Vector3 hitterPoint, Vector2i hitterMapPoint, Vector2i mapPoint, World.BlockType topArmBlockType, WorldRandomEventType worldRandomEventType)
+	{
+		System.IntPtr* ptr = stackalloc System.IntPtr[6];
+		*ptr = (nint)(&direction);
+		*(Vector3**)((byte*)ptr + checked((nuint)1u * unchecked((nuint)sizeof(System.IntPtr)))) = &hitterPoint;
+		*(Vector2i**)((byte*)ptr + checked((nuint)2u * unchecked((nuint)sizeof(System.IntPtr)))) = &hitterMapPoint;
+		*(Vector2i**)((byte*)ptr + checked((nuint)3u * unchecked((nuint)sizeof(System.IntPtr)))) = &mapPoint;
+		*(World.BlockType**)((byte*)ptr + checked((nuint)4u * unchecked((nuint)sizeof(System.IntPtr)))) = &topArmBlockType;
+		*(WorldRandomEventType**)((byte*)ptr + checked((nuint)5u * unchecked((nuint)sizeof(System.IntPtr)))) = &worldRandomEventType;
+		Unsafe.SkipInit(out System.IntPtr intPtr2);
+		System.IntPtr intPtr = IL2CPP.il2cpp_runtime_invoke(NativeMethodInfoPtr_HitSpiritByButton_Public_Static_Boolean_Direction_Vector3_Vector2i_Vector2i_BlockType_WorldRandomEventType_0, (System.IntPtr)0, (void**)ptr, ref intPtr2);
+		Il2CppException.RaiseExceptionIfNecessary(intPtr2);
+		return *(bool*)IL2CPP.il2cpp_object_unbox(intPtr);
+	}
+
+	public NetworkPlayers(System.IntPtr pointer)
+		: base(pointer)
+	{
+	}
+}

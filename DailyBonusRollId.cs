@@ -1,0 +1,22 @@
+public enum DailyBonusRollId : byte
+{
+	RegularGems1,
+	RegularGems2,
+	RegularGems3,
+	RegularGems4,
+	RegularItem1,
+	RegularItem2,
+	RegularItem3,
+	RegularItem4,
+	RegularItem5,
+	VipGems1,
+	VipGems2,
+	VipGems3,
+	VipGems4,
+	VipItem1,
+	VipItem2,
+	VipItem3,
+	VipItem4,
+	VipItem5,
+	LAST_ENUM
+}

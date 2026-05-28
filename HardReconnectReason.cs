@@ -1,0 +1,28 @@
+public enum HardReconnectReason
+{
+	Unknown,
+	None,
+	Kick,
+	DisconnectMessage,
+	ConnectionTimeout,
+	ReconnectFailAmount,
+	MaintenanceBreak,
+	WorldLocked,
+	FailedToLoadAI,
+	HomeButtonTimeout,
+	DesktopSettingsReset,
+	WorldLoadFail,
+	WorldLoadFailHard,
+	WorldLoadFailMainMenu,
+	GetWorldFailHard,
+	GetWorldFailServerConnection,
+	DynamicWorldLoadFail,
+	DynamicWorldLoadFailHard,
+	ReturnToPreviousWorldFail,
+	PlayerDataNullMainMenu,
+	AccountCreationFailHard,
+	AlreadyConnected,
+	InfiniteLoading,
+	PlayerDataLoadFail,
+	JWTTokenFail
+}

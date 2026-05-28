@@ -1,0 +1,19 @@
+public enum EffectCardRules
+{
+	None,
+	BonusIsOnlyValidOnYourOwnTurn,
+	BonusIsOnlyValidInOpponentTurn,
+	BonusAppliesToAlliedVillainsOnly,
+	BonusAppliesToAlliedHeroesOnly,
+	DrawX1CardsBeginningOfEachRound,
+	DrawX1CardsWhenYouPlayNewEffectCard,
+	DrawX1CardsWhenOpponentWinsDuel,
+	DrawX1CardsOnceWhenYouPlayThis,
+	DrawCardForEachAlliedCharacterCardThatHasAnyValueBelowX1,
+	DrawCardForEachOpponentCharacterCardThatHasAnyValueBelowX1,
+	DrawX1CardsFromYourDiscardPileIntoYourHand,
+	ShowX1TopCardsFromYourDeck,
+	InsteadPlayingCharacterCardOnYourTurnYouCanMoveCharacterCardInArena,
+	OpponentCantDiscardYourCards,
+	END_OF_ENUM
+}

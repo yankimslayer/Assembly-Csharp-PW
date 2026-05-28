@@ -1,0 +1,26 @@
+public enum WorldType
+{
+	Default,
+	Tutorial,
+	DailyBonus,
+	Igor,
+	HalloweenTower,
+	NetherWorld,
+	LeprechaunCave,
+	SummerQuest,
+	DailyQuest,
+	DeepNether,
+	PixelStation,
+	SecretBaseLaboratory,
+	SuperHero,
+	Tutorial2,
+	LoreWorld,
+	LoreWorld2,
+	LoreWorldPublic,
+	PixelMines,
+	GeneratedMine,
+	Hangar,
+	JetRace,
+	Fishing101,
+	Lounge
+}

@@ -1,0 +1,27 @@
+public enum InfoNPCVisualType
+{
+	HelpBot,
+	DailyBonusBot,
+	WOTWBot,
+	MrValentine,
+	Leprechaun,
+	SuperHero,
+	Summer,
+	Igor,
+	OldFisherman,
+	FishingGearSeller,
+	FishMonger,
+	Clan,
+	PetsNelly,
+	Mining,
+	MiningGearSeller,
+	MiningGemStone,
+	MiningPickaxeUpgradeStation,
+	JetRace,
+	JetRaceMountSeller,
+	BestSet,
+	VIP,
+	CardGame,
+	PWE,
+	END_OF_THE_ENUM
+}

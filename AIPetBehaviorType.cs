@@ -1,0 +1,20 @@
+public enum AIPetBehaviorType
+{
+	None,
+	Idle,
+	Walk,
+	TravelGround,
+	Sleep,
+	Greet,
+	Aggressive,
+	Follow,
+	Train,
+	Feed,
+	Heal,
+	Clean,
+	Pet,
+	Freeze,
+	LevelUp,
+	Adventure,
+	END_OF_ENUM
+}
